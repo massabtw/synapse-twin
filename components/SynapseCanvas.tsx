@@ -290,7 +290,7 @@ export default function SynapseCanvas({
   };
 
   // Recompute anchors whenever graph topology changes
-  const topologySignature = `${nodes.map((n) => n.id).join("|")}::${edges
+  const topologySignature = `${nodes.map((n) => `${n.id}:${n.layer}`).join("|")}::${edges
     .map((e) => e.id)
     .join("|")}`;
 
@@ -949,6 +949,7 @@ export default function SynapseCanvas({
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
         onPointerLeave={handlePointerLeave}
+        onPointerCancel={handlePointerLeave}
         aria-label="Synapse Live Architecture Digital Twin Canvas"
         className="block h-full w-full touch-none select-none"
       />

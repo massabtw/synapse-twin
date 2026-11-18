@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
   AlertTriangle,
@@ -291,6 +291,15 @@ export default function SynapsePage() {
   );
   const [activePhaseIdx, setActivePhaseIdx] = useState<number>(0);
   const [copiedPhaseIdx, setCopiedPhaseIdx] = useState<number | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   // Import Custom Stack Modal state
   const [isImportOpen, setIsImportOpen] = useState<boolean>(false);
@@ -460,7 +469,11 @@ export default function SynapsePage() {
     try {
       await navigator.clipboard.writeText(code);
       setCopiedPhaseIdx(idx);
-      setTimeout(() => {
+      if (copyTimerRef.current !== null) {
+        clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = setTimeout(() => {
+        copyTimerRef.current = null;
         setCopiedPhaseIdx((current) => (current === idx ? null : current));
       }, 1800);
     } catch {

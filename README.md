@@ -1,89 +1,93 @@
-# SYNAPSE // Architecture Digital Twin & Schema Blast-Radius Simulator
+# SYNAPSE // Gêmeo Digital de Arquitetura e Simulador de Blast-Radius
 
-> **Real-Time Software Architecture Digital Twin & Schema Blast-Radius Simulator**
-> *Prevent production outages before deploying a single line of DDL, backend DTO, or API contract change.*
-> *Previna incidentes em produção antes de aplicar qualquer alteração de schema, DTO ou contrato de API.*
+> **Plataforma SaaS B2B de Gêmeo Digital de Arquitetura e Simulação de Raio de Impacto (*Blast Radius*)**  
+> *Previna incidentes críticos em produção antes de aplicar qualquer alteração de schema SQL, DTO de backend ou contrato de API.*
 
 ---
 
-## 🇺🇸 English — Overview & B2B Value Proposition
+## Visão Geral e Proposta de Valor
 
-Modern engineering teams ship across polyglot stacks—PostgreSQL/SQL Server schemas, .NET/C# Dapper repositories, REST/event workers, and Next.js/TypeScript frontends. A single column rename, data type change (`NUMERIC(12,2)` → `BIGINT`), or `NOT NULL` constraint can silently break downstream queries, serialization layers, and customer-facing UIs.
+Times de engenharia modernos operam arquiteturas distribuídas com múltiplas camadas — bancos PostgreSQL e SQL Server, repositórios C#/.NET (Dapper), APIs REST, workers assíncronos e frontends em React/Next.js com TypeScript. Uma única renomeação de coluna, troca de tipo (`numeric(12,2)` → `bigint`) ou adição de restrição `NOT NULL` pode quebrar silenciosamente queries SQL em runtime, falhar na desserialização de DTOs e gerar valores indefinidos na interface do usuário.
 
-**SYNAPSE** transforms raw schemas and source artifacts into an interactive **Architecture Digital Twin** so platform, backend, and SRE teams can simulate schema mutations in seconds, quantify deployment risk (`0–100`), visualize cascading failures across every layer, and generate production-safe **Zero-Downtime Expand & Contract** migration plans.
+O **SYNAPSE** converte definições de schema e código-fonte em um **Gêmeo Digital de Arquitetura** interativo em tempo real. Com ele, times de Plataforma, Backend e SRE conseguem:
 
-### Core Capabilities
+- **Simular mutações antes do deploy** (`rename`, `change-type`, `remove`, `make-non-null`);
+- **Mensurar o Score de Risco de Deploy (`0–100`)** e contabilizar serviços quebrados por camada;
+- **Visualizar a propagação da falha em cascata** do banco de dados até o frontend em 60fps;
+- **Gerar planos completos de migração Zero-Downtime (*Expand & Contract*)** prontos para copiar ou exportar em Markdown (`.md`).
 
-- **60fps Interactive Digital Twin Canvas (`HTML5 <canvas>`)**: Layered left-to-right topology (`database` → `repository` → `api` & `worker` → `frontend`) with continuous contract particle streams, hover dependency tracing, concentric shockwave rings, and real-time severity color coding (`BREAKING` rose, `HIGH_RISK` amber, `SAFE_ADAPT` emerald).
-- **Multi-Stack Structural Parser (SQL / C# / TypeScript)**: Import custom `CREATE TABLE` DDL (PostgreSQL / SQL Server), C# Dapper queries, ASP.NET / TypeScript API routes, and React/TypeScript frontend interfaces to build a live dependency graph on the fly.
-- **Deterministic Blast-Radius Engine**: Directional downstream BFS traversal evaluating `rename`, `change-type`, `remove`, and `make-non-null` mutations with exact depth, file-level breakage diagnostics, and actionable remediation guidance.
-- **Zero-Downtime Expand & Contract Plans**: Auto-generates a 4-phase rollout playbook (**Phase 1: Expand**, **Phase 2: Backfill**, **Phase 3: Switch Readers**, **Phase 4: Contract**) complete with SQL, C#, and TypeScript snippets plus one-click `.md` playbook export.
-- **Enterprise Reference Twins**:
-  - **OmniPay Core**: `.NET 8 + Postgres + Next.js` fintech architecture across 5 layers (tables, Dapper repositories, ASP.NET controllers, settlement worker, and React UI).
-  - **LogiFleet SaaS**: Event-driven IoT & logistics microservices architecture.
+---
 
-### Tech Stack
+## Principais Capacidades
 
-- **Framework**: Next.js 14 (App Router), React 18, TypeScript 5.6 (strict mode)
-- **Styling**: Tailwind CSS 3.4 (dark cyber-architecture palette), Lucide React icons
-- **Rendering**: Native 60fps HTML5 `<canvas>` with `ResizeObserver` & `devicePixelRatio` scaling
+- **Canvas Interativo a 60fps (`HTML5 <canvas>`)**:
+  - Layout em camadas da esquerda para a direita (`database` → `repository` → `api` & `worker` → `frontend`) com física suave de molas, `ResizeObserver` e suporte a `devicePixelRatio`.
+  - Partículas luminosas contínuas trafegando pelas arestas para representar contratos ativos (`sql-query`, `dto-mapping`, `http-contract`, `event-stream`).
+  - Seleção de nós, destaque de conexões ao passar o mouse, ondas de choque concêntricas durante simulações e código de cores por severidade (`BREAKING`, `HIGH_RISK`, `SAFE_ADAPT`).
+- **Parser Estrutural Multi-Stack (SQL / C# / TypeScript)**:
+  - Permite colar DDL `CREATE TABLE` (PostgreSQL / SQL Server), código backend em C# ou TypeScript (repositórios Dapper, rotas `/api/...`, DTOs) e interfaces/componentes React no modal **Import Custom Stack** para construir o grafo de dependências automaticamente.
+- **Motor Determinístico de Blast-Radius (BFS Direcional)**:
+  - Executa busca em largura (*Breadth-First Search*) downstream a partir do nó e campo alterados, rastreando profundidade do impacto, diagnóstico exato por arquivo e sugestão de correção.
+- **Plano Automático Zero-Downtime (*Expand & Contract*) em 4 Fases**:
+  1. **Fase 1 — Expand**: `ALTER TABLE ... ADD COLUMN` e estratégia *dual-write* sem quebrar leitores legados.
+  2. **Fase 2 — Backfill**: Script SQL seguro em lotes via `ctid` (`UPDATE ... WHERE ctid IN (...)`).
+  3. **Fase 3 — Switch Readers**: Atualização tipada em repositório C# Dapper, DTO e contrato TypeScript no frontend.
+  4. **Fase 4 — Contract**: Remoção controlada da coluna ou campo legado após validação.
+- **Workspaces Enterprise Pré-Carregados**:
+  - **OmniPay Core (`.NET 8 + Postgres + Next.js`)**: 14 nós interconectados cobrindo tabelas (`orders`, `ledger_entries`, `customers`, `subscriptions`), repositórios C# Dapper, controllers ASP.NET, worker de liquidação e telas Next.js.
+  - **LogiFleet SaaS**: 12 nós voltados à arquitetura orientada a eventos, telemetria IoT e operações logísticas.
+- **Exportação de Playbook**:
+  - Botão de exportação em 1 clique (**Export Migration Playbook (.md)**) com resumo de risco, serviços afetados e passos da migração.
 
-### Quickstart
+---
 
-```bash
-# 1. Install dependencies
-npm install
+## Stack Tecnológica
 
-# 2. Run verification suite (Blast-Radius Engine & Custom Parser)
-npm run verify
+- **Framework**: Next.js `14.2.18` (App Router) & React `18.3.1`
+- **Linguagem**: TypeScript `5.6.3` (`strict: true`)
+- **Estilização**: Tailwind CSS `3.4.15` (tema dark cyber-tactical) & Lucide React `0.460.0`
+- **Renderização Gráfica**: HTML5 `<canvas>` 2D nativo a 60fps (sem bibliotecas pesadas de grafo)
 
-# 3. Start local development server
-npm run dev
+---
 
-# 4. Production build check
-npm run build
+## Estrutura do Projeto
+
+```text
+synapse-twin/
+├── app/
+│   ├── globals.css          # Estilos base, grid tático e scrollbars escuras
+│   ├── layout.tsx           # Layout raiz e metadados da aplicação
+│   └── page.tsx             # Interface em 3 painéis, HUD, importador e abas Expand & Contract
+├── components/
+│   └── SynapseCanvas.tsx    # Gêmeo Digital interativo em HTML5 Canvas 60fps
+├── lib/
+│   ├── types.ts             # Interfaces e tipos TypeScript do grafo e simulação
+│   ├── presets.ts           # Workspaces OmniPay Core e LogiFleet SaaS
+│   └── blastEngine.ts       # Parser SQL/C#/TS, motor BFS e gerador Expand & Contract
+├── verify-synapse.mjs       # Suíte automatizada de verificação do motor e do parser
+└── package.json             # Dependências e scripts do projeto
 ```
 
-Open `http://localhost:3000` in your browser, select a node in the Digital Twin canvas, run a schema mutation (or one-click scenario), inspect the cascade impact, and copy or export your 4-phase Expand & Contract migration playbook.
-
 ---
 
-## 🇧🇷 Português — Visão Geral e Proposta de Valor B2B
-
-Times de engenharia modernos operam stacks distribuídas — bancos PostgreSQL/SQL Server, repositórios .NET/C# Dapper, APIs REST, workers assíncronos e frontends Next.js/TypeScript. Uma simples renomeação de coluna, troca de tipo (`NUMERIC(12,2)` → `BIGINT`) ou restrição `NOT NULL` pode quebrar silenciosamente queries SQL, serialização de DTOs e telas críticas em produção.
-
-O **SYNAPSE** transforma definições de schema e trechos de código em um **Gêmeo Digital de Arquitetura (Architecture Digital Twin)** em tempo real, permitindo que times de Engenharia, Plataforma e SRE simulem mutações antes do deploy, mensurem o **Score de Risco (`0–100`)**, visualizem o raio de explosão (*Blast Radius*) por camada e gerem planos completos de migração **Expand & Contract com Zero-Downtime**.
-
-### Capacidades Principais
-
-- **Canvas Interativo a 60fps (`HTML5 <canvas>`)**: Topologia em camadas da esquerda para a direita (`database` → `repository` → `api` & `worker` → `frontend`) com partículas contínuas representando contratos ativos, inspeção ao passar o mouse, ondas de choque concêntricas e destaque por severidade (`BREAKING`, `HIGH_RISK`, `SAFE_ADAPT`).
-- **Parser Estrutural SQL / C# / TypeScript**: Cole DDL (`CREATE TABLE ...` PostgreSQL ou SQL Server), código backend C# (Dapper, controllers ASP.NET) ou TypeScript e interfaces React/Next.js para gerar automaticamente o grafo de dependências do seu próprio sistema.
-- **Motor Determinístico de Blast-Radius**: Busca direcional em largura (BFS) para mutações de `rename`, `change-type`, `remove` e `make-non-null`, listando profundidade do impacto, causa exata da quebra por arquivo/serviço e correção recomendada.
-- **Planos Expand & Contract (Zero-Downtime)**: Gera automaticamente as 4 fases de migração segura (**Fase 1: Expand**, **Fase 2: Backfill**, **Fase 3: Switch Readers**, **Fase 4: Contract**) com snippets em SQL, C# e TypeScript prontos para copiar ou exportar em Markdown (`.md`).
-- **Ambientes Enterprise Pré-Configurados**:
-  - **OmniPay Core**: Arquitetura `.NET 8 + Postgres + Next.js` cobrindo banco, repositórios Dapper, APIs, worker de liquidação e frontend.
-  - **LogiFleet SaaS**: Arquitetura orientada a eventos para telemetria IoT e logística.
-
-### Stack Tecnológica
-
-- **Framework**: Next.js 14 (App Router), React 18, TypeScript 5.6 (strict)
-- **Estilização**: Tailwind CSS 3.4, Lucide React
-- **Visualização**: HTML5 `<canvas>` 2D nativo a 60fps com `ResizeObserver` e suporte a `devicePixelRatio`
-
-### Como Executar (Quickstart)
+## Como Executar
 
 ```bash
 # 1. Instalar dependências
 npm install
 
-# 2. Executar suíte de verificação automatizada (Engine & Parser)
+# 2. Executar a suíte de verificação automatizada (Engine & Parser)
 npm run verify
 
-# 3. Iniciar ambiente de desenvolvimento
+# 3. Iniciar o servidor de desenvolvimento
 npm run dev
 
-# 4. Gerar build de produção
+# 4. Gerar build de produção (type-check + otimização)
 npm run build
 ```
 
-Acesse `http://localhost:3000`, clique em qualquer nó no Canvas, simule uma mutação de campo (ou use um cenário rápido em 1 clique), analise os serviços afetados por camada e exporte o playbook de migração **Expand & Contract**.
+Após iniciar `npm run dev`, acesse `http://localhost:3000`:
+1. Escolha um workspace pré-carregado (**OmniPay Core** ou **LogiFleet SaaS**) ou importe seu próprio SQL/código em **+ Import Your Own SQL/Code**.
+2. Clique em qualquer nó no Canvas para inspecionar suas colunas/campos no painel esquerdo.
+3. Selecione um campo e o tipo de mutação (ou acione um cenário rápido em 1 clique) e execute **SIMULATE BLAST RADIUS**.
+4. Analise os impactos por camada e copie ou exporte o plano **Expand & Contract** no painel direito.
